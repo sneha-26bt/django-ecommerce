@@ -1,0 +1,21 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h1 class="heading">Your Orders</h1>
+
+{% for order in orders %}
+<div class="card" style="margin-bottom:12px;">
+    <h3>Order #{{ order.id }}</h3>
+    <p>Placed on: {{ order.created_at }}</p>
+
+    <ul>
+      {% for item in order.items.all %}
+        <li>{{ item.product.name }} x {{ item.quantity }} — ₹{{ item.price }} each</li>
+      {% endfor %}
+    </ul>
+
+    <strong>Total: ₹{{ order.total }}</strong>
+</div>
+{% empty %}
+<p>No orders yet.</p>
+{% endfor %}
+{% endblock %}

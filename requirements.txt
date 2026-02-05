@@ -1,0 +1,7 @@
+Django>=4.2
+pillow
+
+# Optional (for advanced recommendations)
+# scikit-learn
+# numpy
+# pandas

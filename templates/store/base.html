@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Shop</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+</head>
+<body>
+
+<div class="navbar">
+    <div><strong>Shop+</strong></div>
+
+    <div>
+        <a href="{% url 'store:product_list' %}">Products</a>
+        <a href="{% url 'store:cart' %}">Cart</a>
+        <a href="{% url 'store:recommendations' %}">Recommended</a>
+
+       {% if user.is_authenticated %}
+          <a href="{% url 'store:orders' %}">Orders</a>
+          <a href="{% url 'accounts:logout' %}">Logout</a>
+       {% else %}
+          <a href="{% url 'accounts:login' %}">Login</a>
+          <a href="{% url 'accounts:register' %}">Register</a>
+       {% endif %}
+
+    </div>
+</div>
+
+<div style="padding:20px;">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>
+
+
+
+
